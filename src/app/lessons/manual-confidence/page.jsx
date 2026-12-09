@@ -1,13 +1,12 @@
 import Link from 'next/link'
 import BookButton from '../../../components/BookButton'
-import WasPrice from '../../../components/WasPrice'
 import Breadcrumbs from '../../../components/Breadcrumbs'
 import '../../../components/lessons/lessons.css'
 
 export const metadata = {
-  title: 'Complete Manual Confidence Package — 5 Lessons | Clutch Academy',
+  title: 'Complete Manual Confidence Package — 5 Hours | Clutch Academy',
   description:
-    'Five one-on-one manual lessons in Toronto. Start from zero, then refine your technique: smoother downshifts, rev-matching and clutch control. $400 + HST.',
+    'Five hours of one-on-one manual lessons in Toronto, over three sessions. Start from zero, then refine your technique: smoother downshifts, rev-matching and clutch control. $470 + HST.',
   alternates: { canonical: '/lessons/manual-confidence' },
 }
 
@@ -16,7 +15,8 @@ export const metadata = {
 // Since November 5, 2026 the page no longer pitches highway, downtown or
 // rush-hour driving (Sam repositioned the package), so that target needs
 // revisiting.
-// Pricing is the October 2026 winter offering: $400 + HST, five one-hour lessons.
+// Pricing is from December 2026, when the fall sale ended: $470 + HST for
+// five hours over three sessions (1 hour, then 2 and 2).
 
 // The six skills, verbatim from Sam's November 5, 2026 feedback, his
 // Canadian "Practise" kept. They replaced the brief's downtown, highway,
@@ -66,15 +66,15 @@ export default function ManualConfidencePage() {
       >
         <div className="section__inner lesson-hero__inner">
           <p className="section-header__eyebrow">
-            Private · 5 Lessons · Recommended
+            Private · 5 Hours / 3 Sessions · Recommended
           </p>
           <h1 id="lesson-heading" className="lesson-hero__headline">
             Complete Manual Confidence Package
           </h1>
           <p className="lesson-hero__lead">
-            Five one-on-one manual lessons in Toronto to build your skills and
-            refine your technique. They start from zero, so you don’t need to
-            have driven stick before. Once you have the basics, two extra hours
+            Five hours of one-on-one manual lessons in Toronto, over three
+            sessions, to build your skills and refine your technique. They
+            start from zero, so you don’t need to have driven stick before. Once you have the basics, two extra hours
             of coached practice smooth out your downshifts, show you when to
             rev-match, and improve your gear selection, shift timing and
             clutch control.
@@ -85,10 +85,9 @@ export default function ManualConfidencePage() {
             of a manual.
           </p>
           <p className="lesson-hero__price">
-            $400
-            <WasPrice pkg="confidence" />
+            $470
             <span className="lesson-hero__price-unit">
-              / 5 lessons + HST · $80 a lesson
+              / 5 hours + HST · $94 an hour
             </span>
           </p>
           <BookButton
@@ -119,7 +118,7 @@ export default function ManualConfidencePage() {
             ))}
           </ul>
           <p className="lesson-block__note">
-            New to manual? The first lessons cover clutch control, the bite
+            New to manual? The first session covers clutch control, the bite
             point, and starts and stops before any of this. Every session is
             one-on-one in a manual hatchback, on real Toronto roads. You need a
             valid G2 or G licence.
@@ -144,7 +143,7 @@ export default function ManualConfidencePage() {
               second nature before it has to be.
             </li>
             <li>
-              You’d rather learn it properly once, with one coach across five
+              You’d rather learn it properly once, with one coach across three
               sessions, than patch gaps later.
             </li>
           </ul>
@@ -159,7 +158,7 @@ export default function ManualConfidencePage() {
         <div className="section__inner lesson-next">
           <header className="section-header">
             <p className="section-header__eyebrow">From zero to second nature</p>
-            <h2 id="next-heading">Book your five lessons</h2>
+            <h2 id="next-heading">Book your three sessions</h2>
           </header>
           <BookButton
             source="packages_confidence_5pack"
@@ -168,11 +167,11 @@ export default function ManualConfidencePage() {
             Book This Package
           </BookButton>
           <p className="lesson-next__links">
-            Not sure you need all five? The{' '}
+            Not sure you need all five hours? The{' '}
             <Link href="/lessons/manual-foundations">
               Manual Foundations Package
             </Link>{' '}
-            is three lessons for beginners, and a{' '}
+            is three hours for beginners, and a{' '}
             <Link href="/lessons/individual">single lesson</Link> works as a
             taster. Or{' '}
             <Link href="/manual-driving-lessons">

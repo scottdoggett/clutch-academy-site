@@ -131,14 +131,17 @@ Calendly's `event_type_name` parameter:
 
 | Match | Value |
 |---|---|
-| `group`, `2h` / `2 hour`, `two hour`, `120` | $180 |
-| `confidence`, `highway`, `five`, `\b5\b` | $400 |
-| `3`, `three`, `pack` | $240 |
-| anything else / missing | $90 (`DEFAULT_VALUE`) |
+| `group`, `2h` / `2 hour`, `two hour`, `120` | $220 |
+| `confidence`, `highway`, `five`, `\b5\b` | $470 |
+| `3`, `three`, `pack` | $300 |
+| anything else / missing | $110 (`DEFAULT_VALUE`) |
 
 ⚠️ **Rule order is load-bearing.** Group is tested first, so a group event
 whose name mentions a package can't fall through to the `pack` rule and
-report $240 for a $180 booking.
+report $300 for a $220 booking. Since December 2026 the packages run in
+sessions of 1 and 2 hours, so a package event named with "2 hours" in it
+("Session 2 · 2 hours") would match the group rule and report $220. Check
+the rules against Sam's Calendly event names once he renames them.
 
 **De-duplication:** a booking id is built from start time + event name + invitee
 name and stored, so refreshing or revisiting the confirmation URL doesn't

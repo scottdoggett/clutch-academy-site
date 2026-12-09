@@ -7,13 +7,13 @@ import googleReviews from '../lib/googleReviews'
 
 export const metadata = {
   description:
-    'Manual transmission driving lessons in Toronto from $90. One-on-one, on real roads, at your pace. Book your first lesson online.',
+    'Manual transmission driving lessons in Toronto from $110. One-on-one, on real roads, at your pace. Book your first lesson online.',
   alternates: { canonical: '/' },
   openGraph: {
     url: 'https://clutchacademy.ca/',
     title: 'Manual Driving Lessons in Toronto | Clutch Academy',
     description:
-      'Manual transmission driving lessons in Toronto from $90. One-on-one, on real roads. Book your first lesson online.',
+      'Manual transmission driving lessons in Toronto from $110. One-on-one, on real roads. Book your first lesson online.',
     images: [
       {
         url: '/og-image.png?v=2',
@@ -27,7 +27,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Manual Driving Lessons in Toronto | Clutch Academy',
     description:
-      'Manual transmission driving lessons in Toronto from $90. One-on-one, on real roads.',
+      'Manual transmission driving lessons in Toronto from $110. One-on-one, on real roads.',
     images: ['/og-image.png?v=2'],
   },
 }
@@ -123,7 +123,7 @@ const SCHEMA_GRAPH = {
       name: 'Individual Manual Lesson',
       description:
         'One hour of one-on-one manual transmission instruction.',
-      price: '90.00',
+      price: '110.00',
       priceCurrency: 'CAD',
       category: 'Driving lesson',
       availability: 'https://schema.org/InStock',
@@ -132,10 +132,10 @@ const SCHEMA_GRAPH = {
     {
       '@type': 'Offer',
       '@id': 'https://clutchacademy.ca/#offer-3pack',
-      name: 'Manual Foundations Package (3 Lessons)',
+      name: 'Manual Foundations Package (3 Hours)',
       description:
-        'Three one-hour lessons that take you from clutch basics to driving real roads on your own.',
-      price: '240.00',
+        'Three hours over two one-on-one sessions that take you from clutch basics to driving real roads on your own.',
+      price: '300.00',
       priceCurrency: 'CAD',
       category: 'Driving lesson package',
       availability: 'https://schema.org/InStock',
@@ -144,10 +144,10 @@ const SCHEMA_GRAPH = {
     {
       '@type': 'Offer',
       '@id': 'https://clutchacademy.ca/#offer-confidence-5pack',
-      name: 'Complete Manual Confidence Package (5 Lessons)',
+      name: 'Complete Manual Confidence Package (5 Hours)',
       description:
-        'Five one-hour lessons, from your first shift to smoother downshifts, rev-matching, gear selection, shift timing and clutch control.',
-      price: '400.00',
+        'Five hours over three one-on-one sessions, from your first shift to smoother downshifts, rev-matching, gear selection, shift timing and clutch control.',
+      price: '470.00',
       priceCurrency: 'CAD',
       category: 'Driving lesson package',
       availability: 'https://schema.org/InStock',

@@ -3,61 +3,55 @@
 What each page says, what the packages cost, and the rules that keep copy from
 drifting.
 
-## Pricing — current, winter rates from October 5, 2026
+## Pricing — current, from December 2026
 
 All prices **+ HST**. Keep that explicit on every price display.
 
-| Package | Duration | Price | Route |
+| Package | Format | Price | Route |
 |---|---|---|---|
-| Individual Manual Lesson | 1 hr | **$90** | `/lessons/individual` |
-| Manual Foundations Package | 3 × 1 hr | **$240** | `/lessons/manual-foundations` |
-| Complete Manual Confidence Package | 5 × 1 hr | **$400** | `/lessons/manual-confidence` |
-| Group Manual Lessons | 2 hr | **$180** | `/lessons/group` |
+| Individual Manual Lesson | 1 hr | **$110** | `/lessons/individual` |
+| Manual Foundations Package | 3 hr in 2 sessions (1 hr, 2 hr) | **$300** | `/lessons/manual-foundations` |
+| Complete Manual Confidence Package | 5 hr in 3 sessions (1 hr, 2 hr, 2 hr) | **$470** | `/lessons/manual-confidence` |
+| Group Manual Lessons | 2 hr | **$220** | `/lessons/group` |
+
+These are the struck-out prices of the fall sale, brought back on today's
+lengths at Sam's word. Before October they bought 75-minute lessons and a
+2.5-hour group; now $110 buys an hour and $220 two.
+
+**The session lines are Sam's own** (December 2026), word for word on the
+hub cards: Foundations "Build your skills over two focused sessions.",
+Session 1 · 1 hour: clutch control, starts & stops, Session 2 · 2 hours:
+shifting, traffic & hill starts. Confidence "More time to practise, refine
+and build confidence.", Session 1 · 1 hour: build your foundation, Session
+2 · 2 hours: practise on the road, Session 3 · 2 hours: refine your
+technique. His "practise" and "&" are kept. The homepage cards use the two
+taglines with the hourly rate after them.
 
 **Savings maths** against single lessons, stated in `public/llms.txt` —
 recompute these if the individual rate ever changes:
 
-- Foundations: 3 × $90 = $270, less $240 → **save $30**
-- Confidence: 5 × $90 = $450, less $400 → **save $50**
+- Foundations: 3 × $110 = $330, less $300 → **save $30**
+- Confidence: 5 × $110 = $550, less $470 → **save $80**
 
-At $80 a lesson, the three- and five-packs now cost the same per lesson.
-The package heroes say "$80 a lesson"; the homepage and hub cards put "$80
-each" in the card's one-liner, which keeps their price rows level with the
-single and group cards. The savings above against single lessons appear
-only in `llms.txt` while the fall sale runs; the pages show the sale's
-savings instead (§The fall sale).
+**Hourly rates:** Foundations $100 an hour, Confidence $94. The package
+heroes say so after the unit ("/ 3 hours + HST · $100 an hour"), and the
+homepage cards put it in the one-liner, which keeps their price rows level
+with the single and group cards. Scott asked for the per-lesson price to
+stay; with sessions of different lengths a per-session figure isn't
+round ($470 / 3 = $156.67), so it's per hour, which is what "$80 a
+lesson" meant when every lesson was an hour. Confidence is now the cheaper
+hour, but it still isn't called "Best Value".
 
-### The fall sale (on `overhaul` from October 7, 2026)
+### The fall sale (October 7 to December 2026, ended)
 
-Ported from the live site (`75e2646`, `a1bd04b`, `4eff398` on `main`): the
-lower prices are presented as a limited-time sale.
-
-- **The banner** above the nav: "FALL SALE · We've downshifted our prices
-  for a limited time. Lessons now from $90." and, beside a price tag, "Save
-  up to $70 on lesson packages" ($470 to $400, the biggest drop). It slides
-  away on scroll. No end date yet; add one to the copy when Sam sets it.
-  On phones it's two centred rows, the flag and the pitch and then the
-  price and the saving. Below 440px the pitch goes, leaving "FALL SALE ·
-  Lessons now from $90." over the saving (October 2026, `overhaul` only).
-- **Struck-out old prices and a Save tag** beside every price: homepage
-  cards, hub cards and the four package heroes. $110, $300, $470 and $220,
-  what each package cost until October 5, so Save $20, $60, $70 and $40.
-  At desktop the price, old price and tag share a line; on phones the tag
-  sits under the price and its unit, so the CTA beside them keeps its room.
-- **One saving per card.** The tags replaced the savings against single
-  lessons on October 7, at Scott's word: the "Save $50" corner badge on
-  Confidence's homepage card and the heroes' "save $30" / "save $50" are
-  gone. The only corner badge left is "Recommended", on Confidence since
-  November 5, 2026.
-- **To end the sale**, set `FALL_SALE` to `false` in `src/lib/sale.js`. The
-  banner and every struck-out price go, and the header clearance drops back
-  to the nav.
-- ⚠️ **Per hour, the old prices weren't higher.** They were for 75-minute
-  lessons and a 2.5-hour group: $110 for 75 minutes is $88 an hour against
-  today's $90, the old five-pack was $75 an hour against $80, and the group
-  $88 against $90. Only Foundations is level ($80). The struck-out prices
-  are real, but "Save up to $70" compares different lesson lengths. A
-  question for Sam.
+The October prices ran as a "Fall sale": a banner above the nav ("We've
+downshifted our prices for a limited time. Lessons now from $90. Save up to
+$70 on lesson packages") and, beside every price, the pre-October price
+struck out with a Save tag. It ended in December 2026 and the code is
+deleted, not switched off: `src/lib/sale.js`, `WasPrice.jsx`,
+`AnnouncementBanner.jsx` and its CSS, and the `--announcement-height`
+clearance. `git log -- src/components/AnnouncementBanner.jsx` finds it if a
+strip is ever wanted again.
 
 ### Names, labels and claims (October 7, 2026)
 
@@ -117,6 +111,11 @@ ported to `overhaul` October 6). `main` announced it with a "Winter rates"
 banner that slides away on scroll (`a82df9d`), renamed "Fall sale"
 (`75e2646`), and `overhaul` took the banner on October 7 (§The fall sale).
 
+In December 2026 the sale ended. Prices went back to the struck-out ones,
+$110 / $300 / $470 / $220, on today's lengths, and the two packages went
+from one-hour lessons to longer sessions: Foundations 1 hr + 2 hr,
+Confidence 1 hr + 2 hr + 2 hr.
+
 The group offering is **one option**, a 2-hour session. The 1-hour group
 retired on August 1 hasn't come back; if it does, it is an addition.
 
@@ -128,13 +127,10 @@ Changing a price means changing all of these:
 - `src/app/manual-driving-lessons/page.jsx` — the `PACKAGES` array
 - All four `src/app/lessons/*/page.jsx` — hero price lines and meta
   descriptions
-- "$80 each" / "$80 a lesson" on the two packs: the homepage and hub cards'
+- "$100 an hour" / "$94 an hour" on the two packs: the homepage cards'
   one-liners and the Foundations and Confidence heroes
-- `src/lib/sale.js` — `PRICE`, from which the sale's savings are worked out
-- `src/components/AnnouncementBanner.jsx` — "Lessons now from $90" and
-  "Save up to $70"
 - `src/app/page.jsx` — the homepage meta, Open Graph and Twitter
-  descriptions ("from $90"), and the `Offer` entries in the JSON-LD graph
+  descriptions ("from $110"), and the `Offer` entries in the JSON-LD graph
 - `public/booked.html` — `priceForEvent()` and `DEFAULT_VALUE`, which set the
   conversion value reported to GA4, Ads, Meta, and TikTok
 - `public/llms.txt` — the services list
@@ -143,7 +139,7 @@ Changing a price means changing all of these:
 
 ⚠️ **`booked.html` order matters.** The group rule is tested *first*, so a
 group event whose name mentions a package can't fall through to the `pack`
-rule and report $240 for a $180 group booking. (It first went in to stop a
+rule and report $300 for a $220 group booking. (It first went in to stop a
 `"2.5"` in the 2.5-hour group's name matching the five-pack's `\b5\b`.)
 
 ## Per-page content

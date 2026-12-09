@@ -47,12 +47,12 @@ const PACKAGE_LINKS = [
   {
     href: '/lessons/manual-foundations',
     label: 'Manual Foundations Package',
-    desc: 'Three lessons, complete beginner to independent driving.',
+    desc: 'Three hours over two sessions, complete beginner to independent driving.',
   },
   {
     href: '/lessons/manual-confidence',
     label: 'Complete Manual Confidence Package',
-    desc: 'Five lessons, from the basics to smoother downshifts and rev-matching.',
+    desc: 'Five hours over three sessions, from the basics to smoother downshifts and rev-matching.',
   },
   {
     href: '/lessons/group',

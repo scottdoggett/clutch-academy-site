@@ -139,23 +139,6 @@
   color: var(--cream); /* was 0.6-alpha white — failed AA on the card reds */
 }
 
-/* With a struck-out old price beside it (the fall sale, WasPrice), the unit
-   takes its own line: price, old price and unit don't fit one line in every
-   card, and a unit that wraps in some cards and not others puts the prices
-   at different heights. */
-.teaser-card__price:has(.price-was) .teaser-card__unit {
-  flex-basis: 100%;
-}
-
-/* A step smaller than elsewhere, so price, old price and saving share one
-   line in a four-up card at 1024px. On phones the saving has its own line
-   and takes the standard size. */
-@media (min-width: 768px) {
-  .teaser-card__price .price-save {
-    font-size: 0.625rem;
-  }
-}
-
 /* See hub.css — transparent to the flex column at desktop, a row on phones. */
 .teaser-card__foot {
   display: contents;
@@ -254,8 +237,9 @@
   /* Unit stacks under the number instead of sitting beside it: inline, the
      price block was wide enough to push the CTA onto its own row, which cost
      the row this layout exists to save. */
-  /* The widest price block, "/ 5 lessons + HST" under $400 and its old
-     price, measures 124px. */
+  /* Sized for the widest price block, "/ 5 lessons + HST" under $400 and
+     its struck-out old price (124px), until December 2026. "/ 5 hours + HST"
+     under $470 is narrower. */
   .teaser-card__price {
     padding-top: 0;
     font-size: 1.75rem;
@@ -267,38 +251,6 @@
 
   .teaser-card__unit {
     font-size: 0.4em;
-  }
-
-  /* With an old price, the price and it share the first line and the unit
-     drops under them, as at desktop. A grid, not a wrapping row: a wrapping
-     row is as wide as all three on one line, and this block doesn't shrink,
-     so it squeezed the CTA beside it to a narrow column. */
-  .teaser-card__price:has(.price-was) {
-    display: grid;
-    /* Flexible second column: the full-width rows below would otherwise
-       widen the first and open a gap between the price and the old one. */
-    grid-template-columns: auto minmax(0, 1fr);
-    justify-content: start;
-    align-items: baseline;
-    gap: 0.125rem 0.375rem;
-  }
-
-  .teaser-card__price:has(.price-was) .teaser-card__unit {
-    grid-column: 1 / -1;
-  }
-
-  /* The saving takes a line of its own, after the unit so the price and
-     what it buys read together: beside the prices it makes the block about
-     170px wide and pushes the CTA to three lines. */
-  .teaser-card__price .price-deal {
-    display: contents;
-  }
-
-  .teaser-card__price .price-save {
-    grid-column: 1 / -1;
-    justify-self: start;
-    order: 1;
-    margin-top: 0.25rem;
   }
 
   /* Tighter tracking and side padding than elsewhere, so "See details &

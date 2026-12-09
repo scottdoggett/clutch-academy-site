@@ -269,12 +269,6 @@
   color: var(--cream); /* was 0.6-alpha white — failed AA on the card reds */
 }
 
-/* With a struck-out old price beside it (the fall sale, WasPrice), the unit
-   takes its own line, as on the homepage cards (PackagesTeaser.css). */
-.hub-card__price:has(.price-was) .hub-card__unit {
-  flex-basis: 100%;
-}
-
 /* Transparent to the card's flex column at desktop — the price and the CTA
    behave as the direct children they used to be. Only phones make it a row. */
 .hub-card__foot {
@@ -475,8 +469,9 @@
   /* Unit stacks under the number instead of sitting beside it: inline, the
      price block was wide enough to push the CTA onto its own row, which cost
      the row this layout exists to save. */
-  /* The widest price block, "/ 5 lessons + HST" under $400 and its old
-     price, measures 124px. */
+  /* Sized for the widest price block, "/ 5 lessons + HST" under $400 and
+     its struck-out old price (124px), until December 2026. "/ 5 hours + HST"
+     under $470 is narrower. */
   .hub-card__price {
     margin: 0;
     padding-top: 0;
@@ -489,38 +484,6 @@
 
   .hub-card__unit {
     font-size: 0.4em;
-  }
-
-  /* With an old price, the price and it share the first line and the unit
-     drops under them, as at desktop. A grid, not a wrapping row: a wrapping
-     row is as wide as all three on one line, and this block doesn't shrink,
-     so it squeezed the CTA beside it to a narrow column. */
-  .hub-card__price:has(.price-was) {
-    display: grid;
-    /* Flexible second column: the full-width rows below would otherwise
-       widen the first and open a gap between the price and the old one. */
-    grid-template-columns: auto minmax(0, 1fr);
-    justify-content: start;
-    align-items: baseline;
-    gap: 0.125rem 0.375rem;
-  }
-
-  .hub-card__price:has(.price-was) .hub-card__unit {
-    grid-column: 1 / -1;
-  }
-
-  /* The saving takes a line of its own, after the unit so the price and
-     what it buys read together: beside the prices it makes the block about
-     170px wide and pushes the CTA to three lines. */
-  .hub-card__price .price-deal {
-    display: contents;
-  }
-
-  .hub-card__price .price-save {
-    grid-column: 1 / -1;
-    justify-self: start;
-    order: 1;
-    margin-top: 0.25rem;
   }
 
   .hub-card__cta {

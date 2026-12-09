@@ -1,19 +1,18 @@
 import Link from 'next/link'
 import BookButton from '../../../components/BookButton'
-import WasPrice from '../../../components/WasPrice'
 import Breadcrumbs from '../../../components/Breadcrumbs'
 import '../../../components/lessons/lessons.css'
 
 export const metadata = {
   title: 'Individual Manual Driving Lesson in Toronto | Clutch Academy',
   description:
-    'One-on-one manual driving refresher in Toronto, or a first introduction to stick shift. Real roads, patient instruction, $90 + HST. Book online.',
+    'One-on-one manual driving refresher in Toronto, or a first introduction to stick shift. Real roads, patient instruction, $110 + HST. Book online.',
   alternates: { canonical: '/lessons/individual' },
 }
 
 // Keyword target (04-seo.md §Per-route targets): "manual driving refresher
 // Toronto".
-// Pricing is the October 2026 winter offering: 1 hour · $90 + HST.
+// Pricing is from December 2026, when the fall sale ended: 1 hour · $110 + HST.
 
 // PENDING: SINGLE-LESSON INCLUSIONS — final 3–5 bullets from Sam. These are
 // placeholders, expanded from the three on the live site's pricing card;
@@ -68,8 +67,7 @@ export default function IndividualLessonPage() {
             Most students arrive nervous. We expect that and go at your pace.
           </p>
           <p className="lesson-hero__price">
-            $90
-            <WasPrice pkg="individual" />
+            $110
             <span className="lesson-hero__price-unit">/ hour + HST</span>
           </p>
           <BookButton source="packages_single" className="btn btn--primary">

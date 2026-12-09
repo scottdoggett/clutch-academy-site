@@ -1,22 +1,21 @@
 import Link from 'next/link'
 import BookButton from '../../../components/BookButton'
-import WasPrice from '../../../components/WasPrice'
 import Breadcrumbs from '../../../components/Breadcrumbs'
 import '../../../components/lessons/lessons.css'
 
 export const metadata = {
   title: 'Group Manual Driving Lessons in Toronto | Clutch Academy',
   description:
-    'Learn to drive manual with a friend. Group stick shift lessons on real Toronto roads, coached as you take turns at the wheel. 2 hours, $180 + HST. Book online.',
+    'Learn to drive manual with a friend. Group stick shift lessons on real Toronto roads, coached as you take turns at the wheel. 2 hours, $220 + HST. Book online.',
   alternates: { canonical: '/lessons/group' },
 }
 
 // Keyword target (04-seo.md §Per-route targets): "group manual driving
 // lessons Toronto" / learn-with-a-friend.
 //
-// Group format: one 2-hour group at $180 + HST, the October 2026 winter
-//    offering (live on main in f8645c4). The brief mentioned 1-hour and
-//    2.5-hour options; August 1 shipped a single 2.5-hour group at $219
+// Group format: one 2-hour group at $220 + HST since the fall sale ended in
+//    December 2026 ($180 + HST from October, live on main in f8645c4).
+//    The brief mentioned 1-hour and 2.5-hour options; August 1 shipped a single 2.5-hour group at $219
 //    (rounded to $220 on September 21), and winter pricing replaced it with
 //    this one. A 1-hour option would be an addition.
 // ❓ BLOCKED: whether group pricing is per person or per pair — copy below
@@ -80,8 +79,7 @@ export default function GroupLessonsPage() {
             Most students arrive nervous. Bringing a friend helps.
           </p>
           <p className="lesson-hero__price">
-            $180
-            <WasPrice pkg="group" />
+            $220
             <span className="lesson-hero__price-unit">/ 2 hours + HST</span>
           </p>
           <BookButton source="packages_group" className="btn btn--primary">

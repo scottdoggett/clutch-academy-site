@@ -18,7 +18,7 @@ Superseded material lives in `archive/` and should not be worked from.
 | Hosting | Vercel — **two projects**, one per branch (see `06-deployment.md`) |
 | Live site | `clutchacademy.ca` — built from **`main`** (the old Vite build) |
 | Rebuild | Built from **`overhaul`** (Next.js) on its own Vercel project, for review |
-| Pricing | Winter rates from October 5, 2026 — $90 / hour, $240, $400, $180 / 2 hr, all + HST, run as a "Fall sale" with the old prices struck out |
+| Pricing | From December 2026: $110 / hour, $300 (3 hr in 2 sessions), $470 (5 hr in 3 sessions), $220 / 2 hr group, all + HST. The fall sale is over |
 
 ## The one thing to understand first
 

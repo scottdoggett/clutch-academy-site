@@ -1,12 +1,12 @@
 /* Sticky, not fixed, since November 11, 2026, so the browser moves it
-   itself. In the flow it sits just under the announcement strip, scrolls up
-   with it, and parks at the top once the strip has gone. Script-driven
-   movement jittered on phones (AnnouncementBanner.jsx). Sticky only sticks
-   because <body> clips rather than hides its overflow (globals.css).
+   itself. Built for the fall sale's strip above it (removed December 2026):
+   the nav scrolled up with the strip and parked at the top, where script-
+   driven movement had jittered on phones. Sticky only sticks because <body>
+   clips rather than hides its overflow (globals.css).
 
-   The negative bottom margin takes the strip and the bar back out of the
-   flow, so <main> still starts at the top of the page under them, as it did
-   when both were fixed. Every page's --nav-height clearance is unchanged. */
+   The negative bottom margin takes the bar back out of the flow, so <main>
+   starts at the top of the page under it, as it did when it was fixed.
+   Every page's --nav-height clearance is unchanged. */
 .nav {
   position: sticky;
   top: 0;

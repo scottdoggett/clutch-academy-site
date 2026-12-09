@@ -1,19 +1,20 @@
 import Link from 'next/link'
 import BookButton from '../../components/BookButton'
-import WasPrice from '../../components/WasPrice'
 import './hub.css'
 
 export const metadata = {
   title: 'Stick Shift & Manual Driving Lessons in Toronto | Clutch Academy',
   description:
-    'Learn manual in Toronto: one-on-one stick shift lessons, three- and five-lesson packages, and group lessons with a friend. Compare every option and book online.',
+    'Learn manual in Toronto: one-on-one stick shift lessons, three- and five-hour packages, and group lessons with a friend. Compare every option and book online.',
   alternates: { canonical: '/manual-driving-lessons' },
 }
 
 // Summary cards for the four dedicated pages. Who-it's-for and lesson-content
 // lines come from the July 2026 brief; names are the overhaul-target package
-// names. Prices are the October 2026 winter offering (one-hour lessons, a
-// two-hour group), matching the live site (f8645c4 on main).
+// names. Prices are from December 2026, when the fall sale ended and the
+// pre-October prices came back on today's lengths (one-hour lessons, a
+// two-hour group). The two packages' taglines and session lines are Sam's
+// own wording from the same month, when they went to two and three sessions.
 const PACKAGES = [
   {
     tag: 'Private · Single Lesson',
@@ -23,39 +24,37 @@ const PACKAGES = [
       'One-on-one instruction on real Toronto roads',
       'Starts where you are, even with zero experience',
     ],
-    price: '$90',
+    price: '$110',
     unit: '/ hour + HST',
     href: '/lessons/individual',
     pkg: 'individual',
     tier: 1,
   },
   {
-    tag: 'Private · 3 Lessons',
+    tag: 'Private · 3 Hours / 2 Sessions',
     title: 'Manual Foundations Package',
-    who: 'For complete beginners: three lessons in a planned order, $80 each.',
+    who: 'Build your skills over two focused sessions.',
     points: [
-      'Lesson 1: clutch control, bite point, starts & stops',
-      'Lesson 2: traffic, intersections, hill starts',
-      'Lesson 3: independent driving, smoother shifting',
+      'Session 1 · 1 hour: clutch control, starts & stops',
+      'Session 2 · 2 hours: shifting, traffic & hill starts',
     ],
-    price: '$240',
-    unit: '/ 3 lessons + HST',
+    price: '$300',
+    unit: '/ 3 hours + HST',
     href: '/lessons/manual-foundations',
     pkg: 'foundations',
     tier: 2,
   },
   {
-    tag: 'Private · 5 Lessons',
+    tag: 'Private · 5 Hours / 3 Sessions',
     title: 'Complete Manual Confidence Package',
-    // Tagline and bullets are Sam's own wording (November 5, 2026 feedback).
-    who: 'Five hours to build your skills and refine your technique.',
+    who: 'More time to practise, refine and build confidence.',
     points: [
-      'Two extra hours of coached practice beyond the basics',
-      'Smoother downshifts and when to rev-match',
-      'Better gear selection, shift timing and clutch control',
+      'Session 1 · 1 hour: build your foundation',
+      'Session 2 · 2 hours: practise on the road',
+      'Session 3 · 2 hours: refine your technique',
     ],
-    price: '$400',
-    unit: '/ 5 lessons + HST',
+    price: '$470',
+    unit: '/ 5 hours + HST',
     href: '/lessons/manual-confidence',
     pkg: 'confidence',
     tier: 3,
@@ -70,7 +69,7 @@ const PACKAGES = [
       'Share the experience and split the nerves',
       'A low-pressure first go at the clutch',
     ],
-    price: '$180',
+    price: '$220',
     unit: '/ 2 hours + HST',
     href: '/lessons/group',
     pkg: 'group',
@@ -195,7 +194,6 @@ export default function LessonsOverviewPage() {
                 <div className="hub-card__foot">
                   <p className="hub-card__price">
                     {p.price}
-                    <WasPrice pkg={p.pkg} />
                     <span className="hub-card__unit">{p.unit}</span>
                   </p>
                   <Link
