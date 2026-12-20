@@ -7,8 +7,10 @@
 // render any.
 //
 // Neither duration switch (60 -> 75 min on August 1, back to 60 in October
-// 2026) needed edits here: the answers talk in lesson counts, not durations. If duration copy is ever added, it belongs in
-// this array — never forked into a page.
+// 2026) needed edits here. The December 2026 switch did: the packages went
+// from one-hour lessons to two and three longer sessions, so "how many
+// lessons" now answers in hours. Duration copy belongs in this array, never
+// forked into a page.
 export const FAQS = [
   {
     id: 'license',
@@ -33,7 +35,7 @@ export const FAQS = [
   {
     id: 'how-many',
     q: 'How many lessons will I need?',
-    a: 'Most beginners feel confident after 3 lessons. If you have some prior experience, 1–2 lessons is often enough to get comfortable.',
+    a: 'Most beginners feel confident after 3 hours of lessons. If you have some prior experience, 1–2 hours is often enough to get comfortable.',
   },
   {
     id: 'wear',

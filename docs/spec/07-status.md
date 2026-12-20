@@ -1,6 +1,6 @@
 # 07 — Status
 
-**Last updated:** November 11, 2026.
+**Last updated:** December 9, 2026.
 
 Where the build actually is, and every question still waiting on a human. If
 this file disagrees with another doc about current state, this file wins.
@@ -234,6 +234,34 @@ accepted on September 24.
 - The first prototype of this feature, a different design that was never
   mounted, was kept on a local branch for the day and then deleted. It was
   never pushed; `hero-drive.md` §Where this started records what it was.
+
+## Recently completed — December 9, 2026 (sale over, new prices, sessions)
+
+The site went live on clutchacademy.ca on November 13 (`overhaul` merged
+into `main`, PR #1); "unmerged" in the paragraph above predates that. This
+change is on `overhaul` for Sam to see on the overhaul Vercel project
+before it goes to `main`.
+
+- **The fall sale is over and deleted.** The banner, every struck-out
+  price and Save tag, `sale.js`, `WasPrice` and the banner's clearance are
+  gone (`03-content-and-pricing.md` §The fall sale).
+- **Prices are the old struck-out ones** on today's lengths: $110 / hour,
+  $300, $470, $220 / 2-hour group, + HST. Every surface in
+  `03-content-and-pricing.md` §Where prices appear, including the schema,
+  `llms.txt` and `booked.html`'s conversion values.
+- **Foundations is 3 hours in 2 sessions, Confidence 5 hours in 3**, per
+  Sam's mockup. The hub cards take his tags, taglines and session lines
+  word for word, so Confidence's card lost its November bullets (they're
+  still on its page). The Foundations page's three-lesson progression is
+  two sessions now, the old lessons 2 and 3 merged. "Lessons" became hours
+  or sessions on the About page, one FAQ answer and the package pages.
+- **"$80 a lesson" is now per hour:** $100 for Foundations, $94 for
+  Confidence (`03-content-and-pricing.md` §Pricing says why).
+- **Open:** Sam's Calendly prices and event names, which live outside the
+  repo. Until he changes them, checkout still charges the sale prices.
+  `booked.html` matches event names by keyword, and a package event named
+  with "2 hours" in it would be valued as the group (`05-analytics.md`).
+- Lint, the 90 tests and `next build` pass.
 
 ## Recently completed — November 11, 2026 (security upgrade, smooth header)
 

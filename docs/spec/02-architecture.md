@@ -72,8 +72,7 @@ src/
 ├── app/
 │   ├── layout.jsx              # Shared shell: fonts, metadata defaults,
 │   │                           # motion pre-paint script, consent
-│   │                           # bootstrap + gtag, skip link, the fall-sale
-│   │                           # AnnouncementBanner (while it runs), Nav,
+│   │                           # bootstrap + gtag, skip link, Nav,
 │   │                           # Footer, ConsentBanner, AnalyticsLoader,
 │   │                           # SiteMotion
 │   ├── globals.css             # Base elements, .section / .section__inner,
@@ -94,8 +93,6 @@ src/
 │   ├── BookButton.jsx          # THE booking CTA — every one goes through it
 │   ├── ContactCard.jsx         # Channels with per-channel intent tracking
 │   ├── ConsentBanner.jsx       # Consent Mode v2 accept/decline
-│   ├── AnnouncementBanner.jsx  # Fall-sale strip above the nav; scrolls away
-│   ├── WasPrice.jsx            # The struck-out pre-sale price beside a price
 │   ├── AnalyticsLoader.jsx     # Loads pixels only after consent
 │   ├── ReviewsMarquee.jsx      # Google-review strip: GSAP drift + drag/swipe,
 │   │                           # static swipeable list under reduced motion;
@@ -134,7 +131,6 @@ src/
 │   ├── gsap.js                 # GSAP + plugin registration, MOTION_OK
 │   ├── motion.js               # Motion values and the six data-anim types
 │   ├── motionPrepaint.js       # Inline script: hero states before first paint
-│   ├── sale.js                 # Fall-sale switch, pre-sale prices, savings
 │   └── treadmill.js            # The reviews strip as a treadmill for the hero's car
 │
 └── styles/
@@ -291,15 +287,15 @@ otherwise it inherits `margin: 0 auto` and re-centres inside the column, landing
 page. The cap is a reading measure, not a centring device. Fixed August 18,
 2026; every route resolves to a single left edge from 320px to 1713px.
 
-`--announcement-height` is `0px` unless a notice strip is mounted. Today that's
-the fall sale's `AnnouncementBanner` (`src/lib/sale.js` switches it). Its CSS
-sets an estimated height per breakpoint for first paint and its script the
-measured one, so every `--nav-height` clearance follows. The homepage hero is
-the exception: it starts under the strip and sizes itself as if the strip
-weren't there, so its road map and tests don't change (`Hero.css`).
+`--nav-height` is the nav bar alone since December 2026, when the fall sale
+and its strip above the nav were deleted. While the strip ran, an
+`--announcement-height` variable added its measured height to every
+clearance, and the homepage hero sat under it. A future strip would bring
+that back (`git log -- src/components/AnnouncementBanner.jsx`).
 
-**The header moves with no script** (since November 11, 2026). The strip is in
-the page's flow and scrolls away like any content. The nav is `position:
+**The header moves with no script** (since November 11, 2026). It was built
+for the fall sale's strip, which sat in the page's flow and scrolled away
+like any content; the strip is gone, and the nav works the same without it. The nav is `position:
 sticky; top: 0`, so it rides up behind the strip and parks at the top. A
 negative bottom margin of `--nav-height` takes both back out of the flow, so
 `<main>` starts at the top of the page underneath them, exactly as when both
@@ -325,7 +321,7 @@ jittered on every swipe. Two things keep sticky working:
   page. The reviews strip swaps to a static swipeable list. See `08-motion.md`.
 - **Client components are the exception.** Most pages are server components;
   `'use client'` appears only where interaction demands it (Nav, BookButton,
-  ConsentBanner, AnnouncementBanner, AnalyticsLoader, ContactCard,
+  ConsentBanner, AnalyticsLoader, ContactCard,
   ReviewsMarquee, SiteMotion, HeroStage).
   Animated sections stay server components: they opt in with `data-anim`
   attributes that `SiteMotion` reads.

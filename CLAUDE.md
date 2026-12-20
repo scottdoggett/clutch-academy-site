@@ -41,12 +41,14 @@ planning docs. **Don't work from anything in there.**
 - **All 9 routes are built with real content**: `/`, `/about`,
   `/manual-driving-lessons` (hub), `/lessons/{individual,manual-foundations,manual-confidence,group}`,
   `/faq`, `/contact`, plus a custom 404.
-- **Pricing is the winter offering from October 5, 2026** — $90 / hour,
-  $240, $400, $180 / 2 hr, all + HST. Lessons are one hour again; the 75-minute
-  and 2.5-hour formats are gone. On both branches. Both also run a "Fall sale":
-  a banner above the nav that slides away on scroll, and each price shown
-  next to its pre-October price struck out. On `overhaul`, `src/lib/sale.js`
-  holds the old prices and the one switch that ends it.
+- **Pricing since December 2026: $110 / hour, $300, $470, $220 / 2 hr,**
+  all + HST. The fall sale is over and deleted: no banner above the nav, no
+  struck-out prices or Save tags, and `sale.js`, `WasPrice` and
+  `AnnouncementBanner` are gone. The packages changed shape at the same
+  time, at Sam's word: Foundations is 3 hours in 2 sessions (1 hr, then
+  2 hr), Confidence 5 hours in 3 sessions (1, 2, 2). The hub cards carry
+  Sam's own session lines. `03-content-and-pricing.md` lists every surface
+  a price lives on. On `overhaul` for Sam to review, not yet on `main`.
 - **Three rounds of client review are applied.** August 16 was copy and
   structure; August 18 was layout, mobile and the package cards; August 20 was
   the hub's chooser — see `07-status.md`.
@@ -92,8 +94,11 @@ planning docs. **Don't work from anything in there.**
   The package pages lost their reviews and Quick answers. `/about` was
   reordered, and the cancellation policy is final. `07-status.md` lists the
   changes and the questions they opened.
-- **Not yet merged or deployed to the real domain.** Remaining work is
-  verification and client sign-off, not building — see `07-status.md`.
+- **Cut over on November 13, 2026.** `overhaul` was merged into `main`
+  (PR #1) and the Next.js site is live on clutchacademy.ca. The two-branch
+  table above predates that: `main` now deploys this site, and the
+  `clutch-academy-overhaul-u438` Vercel project still deploys `overhaul`,
+  which makes it the place to show Sam a change before it goes live.
 
 ## Stack & architecture
 
@@ -113,7 +118,7 @@ planning docs. **Don't work from anything in there.**
   `npm test`. `hero-drive.md` is the spec.
 - **Shared shell** in `src/app/layout.jsx`: fonts via `next/font` (Plus Jakarta
   Sans + Inter), metadata defaults, inline Consent Mode v2 bootstrap
-  (deny-first) + gtag.js, skip link, the fall-sale AnnouncementBanner, Nav,
+  (deny-first) + gtag.js, skip link, Nav,
   Footer, ConsentBanner, AnalyticsLoader.
 - **Analytics** (all consent-gated): GA4 `G-5E5GEN5N59`, Google Ads
   `AW-18196514948`, Meta Pixel `2845684255788584`, TikTok Pixel. Pixels load
